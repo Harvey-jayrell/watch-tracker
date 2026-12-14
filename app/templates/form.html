@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ 'Edit' if w.id else 'Add' }} watch</h2>
+{% if error %}<p class="bad">{{ error }}</p>{% endif %}
+<form method="post" style="max-width:420px">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Name<input name="name" value="{{ w.name or '' }}" required></label>
+<label>Reference / model<input name="reference" value="{{ w.reference or '' }}"></label>
+<label>Buy price (₱)<input type="number" min="1" name="buy_price" value="{{ w.buy_price or '' }}" required></label>
+<label>Buy shipping (₱)<input type="number" min="0" name="buy_shipping" value="{{ w.buy_shipping or 0 }}"></label>
+<label>Repair cost (₱)<input type="number" min="0" name="repair_cost" value="{{ w.repair_cost or 0 }}"></label>
+<label>Bought on<input type="date" name="bought_on" value="{{ w.bought_on or '' }}"></label>
+<hr>
+<label>Sell price (₱) — fill when sold<input type="number" min="0" name="sell_price" value="{{ w.sell_price if w.sell_price is not none else '' }}"></label>
+<label>Sell shipping (₱)<input type="number" min="0" name="sell_shipping" value="{{ w.sell_shipping or 0 }}"></label>
+<label>Sold on<input type="date" name="sold_on" value="{{ w.sold_on or '' }}"></label>
+<label>Notes<textarea name="notes">{{ w.notes or '' }}</textarea></label>
+<button>Save</button> <a href="{{ url_for('main.index') }}">Cancel</a>
+</form>
+{% if w.id %}<form method="post" action="{{ url_for('main.delete', wid=w.id) }}" onsubmit="return confirm('Delete this watch?')">
+<input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Delete</button></form>{% endif %}
+{% endblock %}
